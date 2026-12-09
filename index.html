@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>夢幻星辰禮贈選品｜雨相設計企劃</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #fdf8fa; color: #2d232e; }
+    .font-serif-tc { font-family: 'Noto Serif TC', serif; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-rose-100">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-rose-800 text-xl">✦</span>
+        <span class="font-serif-tc font-bold text-lg tracking-wider text-rose-950">夢幻星辰禮贈選品</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-stone-600">
+        <a href="#products" class="hover:text-rose-800">精選周邊</a>
+        <a href="#shipping-info" class="hover:text-rose-800">購物與運送</a>
+        <button onclick="openPolicyModal('return')" class="hover:text-rose-800">退換貨政策</button>
+        <button onclick="openPolicyModal('privacy')" class="hover:text-rose-800">隱私權條款</button>
+      </nav>
+      <button onclick="toggleCart()" class="relative bg-rose-900 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-rose-800 transition flex items-center gap-2">
+        <span>購物車</span>
+        <span id="cart-count" class="bg-amber-300 text-rose-950 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero 主視覺區 -->
+  <section class="relative py-16 md:py-24 px-4 text-center bg-gradient-to-b from-rose-100/60 to-transparent">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-xs tracking-[0.25em] text-rose-800 uppercase mb-3">Limited Edition Gift Collection</p>
+      <h1 class="font-serif-tc text-3xl md:text-5xl font-bold text-rose-950 leading-tight mb-5">
+        把星辰與月光的儀式感，<br class="hidden sm:inline" />帶進日常的午茶時光
+      </h1>
+      <p class="text-stone-600 text-sm md:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+        原創概念設計禮贈選品——從優雅骨瓷咖啡杯到行星立體磁鐵，滿 NT$1,200 享全館免運。
+      </p>
+      <a href="#products" class="inline-block bg-rose-900 text-white px-8 py-3 rounded-full text-sm tracking-wider hover:bg-rose-800 transition shadow-sm">
+        立即選購系列商品
+      </a>
+    </div>
+  </section>
+
+  <!-- 商品分類與展示區 -->
+  <main id="products" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <h2 class="font-serif-tc text-2xl font-bold text-rose-950">系列禮贈品一覽</h2>
+      <div id="category-filters" class="flex flex-wrap gap-2 text-sm">
+        <button onclick="filterCategory('ALL')" class="filter-btn active px-4 py-1.5 rounded-full bg-rose-900 text-white">全部商品</button>
+        <button onclick="filterCategory('杯具瓷器')" class="filter-btn px-4 py-1.5 rounded-full bg-white border border-rose-200 text-stone-700 hover:bg-rose-50">杯具瓷器</button>
+        <button onclick="filterCategory('磁鐵小物')" class="filter-btn px-4 py-1.5 rounded-full bg-white border border-rose-200 text-stone-700 hover:bg-rose-50">磁鐵小物</button>
+        <button onclick="filterCategory('禮盒組')" class="filter-btn px-4 py-1.5 rounded-full bg-white border border-rose-200 text-stone-700 hover:bg-rose-50">禮盒組</button>
+        <button onclick="filterCategory('限量周邊')" class="filter-btn px-4 py-1.5 rounded-full bg-white border border-rose-200 text-stone-700 hover:bg-rose-50">限量周邊</button>
+      </div>
+    </div>
+
+    <!-- 商品卡片網格 -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- 購物須知與送審資訊區塊 -->
+  <section id="shipping-info" class="max-w-6xl mx-auto px-4 py-12 border-t border-rose-100">
+    <div class="grid md:grid-cols-3 gap-6 text-sm text-stone-600">
+      <div class="bg-white p-6 rounded-2xl border border-rose-100">
+        <h3 class="font-bold text-rose-950 mb-2">配送與運費說明</h3>
+        <p>提供 7-11 / 全家超商取貨（運費 NT$60）與台灣本島宅配（運費 NT$100）。單筆消費滿 NT$1,200 即享免運優惠。</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-rose-100">
+        <h3 class="font-bold text-rose-950 mb-2">安全多元付款</h3>
+        <p>串接第三方合規金流服務（藍新 / 綠界科技），支援信用卡一次付清、ATM 虛擬帳號轉帳與超商代碼繳費。</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-rose-100">
+        <h3 class="font-bold text-rose-950 mb-2">售後與退換貨保障</h3>
+        <p>依消費者保護法享有商品到貨 7 天鑑賞期（非試用期）。若收到瑕疵或破損商品，請於 7 日內聯繫客服免費更換。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾：藍新 / 綠界金流送審必備營業人與法規連結 -->
+  <footer class="bg-rose-950 text-rose-100/80 text-xs py-12 px-4 mt-12">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+      <div>
+        <p class="font-serif-tc text-base text-white font-bold mb-2">夢幻星辰禮贈選品｜雨相設計工作室</p>
+        <p class="mb-1">營業人名稱：雨相設計工作室（統一編號：請填入實際統編）</p>
+        <p class="mb-1">客服信箱：service@nakiki.com.tw ｜ 服務時間：週一至週五 10:00 - 18:00</p>
+        <p>營業地址：台北市士林區天母（送審時建議填寫完整營業登記地址）</p>
+      </div>
+      <div class="md:text-right flex flex-col justify-between">
+        <div class="flex flex-wrap md:justify-end gap-4 mb-4 text-white">
+          <button onclick="openPolicyModal('terms')" class="underline hover:text-amber-300">購物服務條款</button>
+          <button onclick="openPolicyModal('return')" class="underline hover:text-amber-300">退換貨與退款政策</button>
+          <button onclick="openPolicyModal('privacy')" class="underline hover:text-amber-300">隱私權保護政策</button>
+        </div>
+        <p>© 2026 Nimbus Design Studio 雨相設計工作室. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 側邊滑出式購物車與結帳表單 -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/40 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-rose-100 flex items-center justify-between">
+        <h3 class="font-serif-tc font-bold text-lg text-rose-950">您的購物車</h3>
+        <button onclick="toggleCart()" class="text-stone-400 hover:text-stone-700 text-xl">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- 購物車品項清單 -->
+        <div id="cart-items" class="space-y-3"></div>
+
+        <!-- 結帳收件資訊 -->
+        <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-3 pt-4 border-t border-rose-100 text-sm">
+          <h4 class="font-bold text-rose-950">收件與結帳資訊</h4>
+          <div>
+            <label class="block text-xs text-stone-600 mb-1">收件人姓名 *</label>
+            <input type="text" name="customerName" required placeholder="請輸入真實姓名" class="w-full border border-stone-200 rounded-lg px-3 py-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-stone-600 mb-1">手機號碼 *</label>
+              <input type="tel" name="phone" required placeholder="0912345678" class="w-full border border-stone-200 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-600 mb-1">電子信箱 *</label>
+              <input type="email" name="email" required placeholder="接收訂單通知" class="w-full border border-stone-200 rounded-lg px-3 py-2" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-stone-600 mb-1">配送方式 *</label>
+            <select name="deliveryMethod" id="delivery-method" onchange="renderCart()" class="w-full border border-stone-200 rounded-lg px-3 py-2">
+              <option value="7-11店到店">7-11 店到店（NT$60 / 滿1200免運）</option>
+              <option value="全家店到店">全家 店到店（NT$60 / 滿1200免運）</option>
+              <option value="宅配">台灣本島宅配（NT$100 / 滿1200免運）</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-stone-600 mb-1">收件地址或超商門市名稱/店號 *</label>
+            <input type="text" name="address" required placeholder="例：7-11 天母門市 / 台北市士林區..." class="w-full border border-stone-200 rounded-lg px-3 py-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-stone-600 mb-1">金流測試通道</label>
+              <select name="gateway" class="w-full border border-stone-200 rounded-lg px-3 py-2">
+                <option value="NewebPay">藍新金流 NewebPay</option>
+                <option value="ECPay">綠界科技 ECPay</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-600 mb-1">發票載具 / 統編（選填）</label>
+              <input type="text" name="invoice" placeholder="/ABC1234 或 8碼統編" class="w-full border border-stone-200 rounded-lg px-3 py-2" />
+            </div>
+          </div>
+          <div class="flex items-start gap-2 pt-2">
+            <input type="checkbox" id="agree-policy" required class="mt-1" />
+            <label for="agree-policy" class="text-xs text-stone-500">
+              我已閱讀並同意 <button type="button" onclick="openPolicyModal('terms')" class="underline text-rose-800">購物服務條款</button> 與 <button type="button" onclick="openPolicyModal('return')" class="underline text-rose-800">退換貨政策</button>
+            </label>
+          </div>
+        </form>
+      </div>
+
+      <!-- 底部金額結算 -->
+      <div class="p-5 border-t border-rose-100 bg-rose-50/50 space-y-2 text-sm">
+        <div class="flex justify-between text-stone-600">
+          <span>商品小計</span>
+          <span id="cart-subtotal">NT$0</span>
+        </div>
+        <div class="flex justify-between text-stone-600">
+          <span>運費（滿 NT$1,200 免運）</span>
+          <span id="cart-shipping">NT$0</span>
+        </div>
+        <div class="flex justify-between font-bold text-base text-rose-950 pt-2 border-t border-rose-200">
+          <span>應付總金額</span>
+          <span id="cart-total">NT$0</span>
+        </div>
+        <button type="submit" form="checkout-form" id="checkout-btn" class="w-full mt-3 bg-rose-900 text-white py-3 rounded-xl font-medium hover:bg-rose-800 transition">
+          前往安全結帳（建立訂單）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 政策條款彈窗（金流送審必備） -->
+  <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closePolicyModal()" class="absolute inset-0 bg-black/50"></div>
+    <div class="relative bg-white max-w-lg w-full rounded-2xl p-6 max-h-[80vh] overflow-y-auto shadow-xl">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 id="policy-title" class="font-serif-tc font-bold text-lg text-rose-950"></h3>
+        <button onclick="closePolicyModal()" class="text-stone-400 hover:text-stone-700">✕</button>
+      </div>
+      <div id="policy-body" class="text-sm text-stone-600 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 填入你部署後的 Google Apps Script Web App URL
+    const GAS_WEB_APP_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+    // 2. 商品資料（正式上線可改為從 GAS doGet() 讀取 Google Sheet Products 分頁）
+    const PRODUCTS = [
+      { sku: "SM-CUP-001", category: "杯具瓷器", name: "火球公主優雅骨瓷咖啡杯", variant: "金邊香檳白 / 280ml", price: 880, stock: 50, desc: "細膩新骨瓷杯身搭配優雅弧形杯耳，專屬午茶儀式感。", img: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80" },
+      { sku: "SM-CUP-002", category: "杯具瓷器", name: "星光三劍客星辰陶瓷杯", variant: "夜空藍金 / 300ml", price: 790, stock: 45, desc: "深邃夜空釉色點綴星芒線條，附專屬星辰杯墊。", img: "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=600&q=80" },
+      { sku: "SM-MAG-001", category: "磁鐵小物", name: "行星守護主題立體磁鐵組", variant: "五入典藏組", price: 450, stock: 80, desc: "高質感霧面立體浮雕工藝，適合辦公桌與居家洞洞板佈置。", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80" },
+      { sku: "SM-GIFT-001", category: "禮盒組", name: "幻之銀水晶香氛擴香禮盒", variant: "白茶與玫瑰 / 150ml", price: 1380, stock: 30, desc: "含水晶切面擴香瓶、特調香氛與燙金祝福小卡，送禮首選。", img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80" },
+      { sku: "SM-DISH-001", category: "杯具瓷器", name: "雙貓星月陶瓷點心盤", variant: "珍珠白 / 18cm", price: 520, stock: 60, desc: "適合盛裝蛋黃酥、鳳梨酥與法式甜點的精緻小圓盤。", img: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80" },
+      { sku: "SM-LTD-001", category: "限量周邊", name: "新月權杖黃銅書籤禮盒", variant: "鍍18K金款", price: 490, stock: 40, desc: "鏤空金屬蝕刻工藝搭配絲絨流蘇，附典藏禮盒包裝。", img: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    let cart = [];
+    let currentCategory = 'ALL';
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = currentCategory === 'ALL' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl overflow-hidden border border-rose-100 shadow-xs hover:shadow-md transition flex flex-col">
+          <div class="aspect-[4/3] bg-rose-50 overflow-hidden relative">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur text-rose-900 text-xs px-2.5 py-1 rounded-full font-medium">${p.category}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif-tc font-bold text-lg text-rose-950 mb-1">${p.name}</h3>
+              <p class="text-xs text-stone-400 mb-2">${p.variant} ｜ 剩餘庫存：${p.stock}</p>
+              <p class="text-sm text-stone-600 mb-4 leading-relaxed">${p.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-rose-50">
+              <span class="font-bold text-lg text-rose-900">NT$${p.price.toLocaleString()}</span>
+              <button onclick="addToCart('${p.sku}')" class="bg-rose-900 text-white text-xs px-4 py-2 rounded-full hover:bg-rose-800 transition">
+                + 加入購物車
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isMatch = (cat === 'ALL' && btn.textContent === '全部商品') || btn.textContent === cat;
+        btn.className = isMatch
+          ? 'filter-btn active px-4 py-1.5 rounded-full bg-rose-900 text-white'
+          : 'filter-btn px-4 py-1.5 rounded-full bg-white border border-rose-200 text-stone-700 hover:bg-rose-50';
+      });
+      renderProducts();
+    }
+
+    function addToCart(sku) {
+      const product = PRODUCTS.find(p => p.sku === sku);
+      const existing = cart.find(item => item.sku === sku);
+      if (existing) {
+        if (existing.qty < product.stock) existing.qty++;
+        else return alert('已達目前可售庫存上限');
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function updateQty(sku, delta) {
+      const item = cart.find(i => i.sku === sku);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.sku !== sku);
+      } else if (item.qty > item.stock) {
+        item.qty = item.stock;
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+      const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+      countEl.textContent = totalCount;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-center text-stone-400 py-8 text-sm">購物車目前是空的，快去挑選喜歡的禮贈品吧！</p>';
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-3 bg-rose-50/40 p-3 rounded-xl border border-rose-100">
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm text-rose-950 truncate">${item.name}</p>
+              <p class="text-xs text-stone-500">NT$${item.price.toLocaleString()}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateQty('${item.sku}', -1)" class="w-6 h-6 rounded-full bg-white border border-stone-200 text-stone-600">-</button>
+              <span class="text-sm font-medium w-5 text-center">${item.qty}</span>
+              <button onclick="updateQty('${item.sku}', 1)" class="w-6 h-6 rounded-full bg-white border border-stone-200 text-stone-600">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const method = document.getElementById('delivery-method').value;
+      const baseShipping = method === '宅配' ? 100 : 60;
+      const shipping = subtotal === 0 || subtotal >= 1200 ? 0 : baseShipping;
+      const total = subtotal + shipping;
+
+      document.getElementById('cart-subtotal').textContent = `NT$${subtotal.toLocaleString()}`;
+      document.getElementById('cart-shipping').textContent = `NT$${shipping.toLocaleString()}`;
+      document.getElementById('cart-total').textContent = `NT$${total.toLocaleString()}`;
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+    }
+
+    // 送出訂單至 Google Apps Script 後台
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return alert('請先將商品加入購物車');
+
+      const formData = new FormData(e.target);
+      const payload = {
+        action: 'CREATE_ORDER',
+        customerName: formData.get('customerName'),
+        phone: formData.get('phone'),
+        email: formData.get('email'),
+        deliveryMethod: formData.get('deliveryMethod'),
+        address: formData.get('address'),
+        gateway: formData.get('gateway'),
+        invoice: formData.get('invoice'),
+        items: cart.map(i => ({ sku: i.sku, name: i.name, price: i.price, qty: i.qty }))
+      };
+
+      const btn = document.getElementById('checkout-btn');
+      btn.disabled = true;
+      btn.textContent = '訂單建立中，正在連線金流...';
+
+      if (GAS_WEB_APP_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        alert(`【Prototype 模擬成功】\n已準備送出訂單至 Google Sheet：\n收件人：${payload.customerName}\n品項數：${payload.items.length} 項\n金流通道：${payload.gateway}\n\n下一步部署 GAS 後即可自動跳轉藍新/綠界付款頁！`);
+        btn.disabled = false;
+        btn.textContent = '前往安全結帳（建立訂單）';
+        return;
+      }
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          alert(`訂單建立成功！訂單編號：${data.orderId}`);
+          // 若 GAS 回傳藍新/綠界自動提交表單 HTML，可在此動態插入並 submit()
+        } else {
+          alert('建立訂單失敗：' + data.message);
+        }
+      } catch (err) {
+        alert('連線錯誤，請稍後再試');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '前往安全結帳（建立訂單）';
+      }
+    }
+
+    // 金流送審政策文案
+    const POLICIES = {
+      terms: {
+        title: '購物服務條款',
+        body: `<p>1. 本網站由「雨相設計工作室」營運，提供原創設計禮贈品線上訂購服務。</p>
+               <p>2. 訂單成立後，請於金流指定期限內完成付款（ATM 轉帳與超商代碼通常為 24 至 48 小時），逾期系統將自動取消訂單並釋出預扣庫存。</p>
+               <p>3. 確認收到款項後，現貨商品將於 2-3 個工作天內寄出，並以 Email 通知物流追蹤編號。</p>`
+      },
+      return: {
+        title: '退換貨與退款政策',
+        body: `<p>1. <strong>七天鑑賞期：</strong>依《消費者保護法》規定，消費者享有商品到貨翌日起算 7 天鑑賞期之權益。請注意鑑賞期非試用期，退回商品必須為全新狀態且完整包裝（含商品本體、附件、內外包裝、贈品及發票）。</p>
+               <p>2. <strong>瑕疵與破損處理：</strong>若您收到的瓷器、禮盒或周邊商品有運送破損或製造瑕疵，請於到貨 7 日內拍照並聯繫客服信箱，我們將免費為您辦理換貨或全額退款。</p>
+               <p>3. <strong>退款流程：</strong>確認退貨商品驗收無誤後，將於 7 個工作天內依原付款方式辦理刷退或匯款退費。</p>`
+      },
+      privacy: {
+        title: '隱私權保護政策',
+        body: `<p>1. 本網站僅於訂單處理、商品配送、發票開立及售後服務之必要範圍內，蒐集您的姓名、電話、電子信箱及收件地址。</p>
+               <p>2. 線上刷卡與付款資訊均透過藍新科技 / 綠界科技 SSL 加密金流頁面直接處理，本網站不會儲存您的信用卡卡號或安全碼。</p>
+               <p>3. 除依法令規定或為完成物流配送（提供予宅配或超商物流業者）外，絕不會將您的個人資料提供予第三人。</p>`
+      }
+    };
+
+    function openPolicyModal(key) {
+      document.getElementById('policy-title').textContent = POLICIES[key].title;
+      document.getElementById('policy-body').innerHTML = POLICIES[key].body;
+      const modal = document.getElementById('policy-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePolicyModal() {
+      const modal = document.getElementById('policy-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
