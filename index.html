@@ -339,7 +339,7 @@
 
       const btn = document.getElementById('checkout-btn');
       btn.disabled = true;
-      btn.textContent = '訂單建立中，正在連線金流...';
+      btn.textContent = '訂單送出中...';
 
       if (GAS_WEB_APP_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
         alert(`【Prototype 模擬成功】\n已準備送出訂單至 Google Sheet：\n收件人：${payload.customerName}\n品項數：${payload.items.length} 項\n金流通道：${payload.gateway}\n\n下一步部署 GAS 後即可自動跳轉藍新/綠界付款頁！`);
@@ -355,8 +355,12 @@
         });
         const data = await res.json();
         if (data.status === 'success') {
-          alert(`訂單建立成功！訂單編號：${data.orderId}`);
-          // 若 GAS 回傳藍新/綠界自動提交表單 HTML，可在此動態插入並 submit()
+          alert(`訂單建立成功！\n訂單編號：${data.orderId}\n應付總額：NT$${Number(data.total).toLocaleString()}\n\n我們會盡快以 Email 與您聯繫付款方式。`);
+          cart = [];
+          e.target.reset();
+          renderCart();
+          toggleCart();
+          // 之後接藍新/綠界：可改成由 GAS 回傳付款表單，在此動態插入並 submit()
         } else {
           alert('建立訂單失敗：' + data.message);
         }
