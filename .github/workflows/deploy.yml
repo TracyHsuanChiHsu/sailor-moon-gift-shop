@@ -1,0 +1,43 @@
+# 上線：main 分支有新的 commit，就把網站檔案上傳到子網域 shop.nakiki.com.tw（cPanel 主機）。
+# FTP 帳號密碼放在 GitHub 的 Settings → Secrets and variables → Actions，不寫在這裡：
+#   FTP_SERVER（跟 nimbus 那個 repo 填一樣的主機位址）
+#   SHOP_FTP_USERNAME、SHOP_FTP_PASSWORD（子網域專用帳號，一登入就在 shop 資料夾）
+name: 部署到 shop.nakiki.com.tw
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # 也可以在 Actions 頁面手動按「Run workflow」重新上線
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.SHOP_FTP_USERNAME != '' && secrets.SHOP_FTP_PASSWORD != '' }}
+    steps:
+      # FTP 帳號還沒填好時，先跳過上傳，不會動到任何網站
+      - name: 檢查 FTP 帳號
+        if: env.HAS_FTP != 'true'
+        run: echo "::warning::還沒設定 FTP_SERVER／SHOP_FTP_USERNAME／SHOP_FTP_PASSWORD，這次沒有上傳。"
+
+      - uses: actions/checkout@v4
+        if: env.HAS_FTP == 'true'
+
+      - name: 上傳到主機
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.SHOP_FTP_USERNAME }}
+          password: ${{ secrets.SHOP_FTP_PASSWORD }}
+          server-dir: ./
+          local-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
